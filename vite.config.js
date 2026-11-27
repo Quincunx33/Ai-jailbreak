@@ -1,13 +1,55 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+function staticRootAssetsPlugin() {
+  return {
+    name: 'static-root-assets',
+    generateBundle() {
+      const rootFiles = [
+        'favicon.png',
+        'apple-touch-icon.png',
+        'pwa-192x192.png',
+        'pwa-512x512.png',
+        'pwa-maskable-512x512.png'
+      ];
+      for (const file of rootFiles) {
+        if (fs.existsSync(file)) {
+          this.emitFile({
+            type: 'asset',
+            fileName: file,
+            source: fs.readFileSync(file)
+          });
+        }
+      }
+      const proofsDir = 'proofs';
+      if (fs.existsSync(proofsDir)) {
+        for (const entry of fs.readdirSync(proofsDir)) {
+          const fullPath = path.join(proofsDir, entry);
+          if (fs.statSync(fullPath).isFile()) {
+            this.emitFile({
+              type: 'asset',
+              fileName: `proofs/${entry}`,
+              source: fs.readFileSync(fullPath)
+            });
+          }
+        }
+      }
+    }
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
   // Using relative base ensures static assets load properly on GitHub Pages
   // regardless of custom domain or subpath (e.g. /Ai-jailbreak/)
   base: './',
+  publicDir: false,
   plugins: [
+    staticRootAssetsPlugin(),
     VitePWA({
+      injectRegister: 'auto',
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {

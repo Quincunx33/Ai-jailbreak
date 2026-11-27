@@ -1,6 +1,4 @@
 import { promptDatabase } from './prompts-data.js';
-import heroIllustrationUrl from './src/assets/images/hero_ai_android_1795788533844.jpg';
-import { registerSW } from 'virtual:pwa-register';
 
 // Model Family Matchers (aligned with filter buttons)
 const MODEL_FAMILIES = [
@@ -62,6 +60,9 @@ const CORE_TECHNIQUES = [
   }
 ];
 
+// Pagination Config
+const PROMPTS_PER_PAGE = 12;
+
 // App State
 const state = {
   activeTab: 'jailbreaks',
@@ -70,6 +71,7 @@ const state = {
   proofsOnly: false,
   searchQuery: '',
   customTopic: '',
+  currentPage: 1,
   activeModalPromptId: null,
   lightboxPromptId: null,
   lightboxIndex: 0
@@ -77,6 +79,7 @@ const state = {
 
 // DOM References
 const promptsGrid = document.getElementById('promptsGrid');
+const paginationBar = document.getElementById('paginationBar');
 const searchInput = document.getElementById('searchInput');
 const searchClearBtn = document.getElementById('searchClearBtn');
 const searchResultCount = document.getElementById('searchResultCount');
@@ -96,7 +99,6 @@ const modelFilterBtns = document.querySelectorAll('#modelFilterList .filter-btn'
 const topicFilterBtns = document.querySelectorAll('#topicFilterList .filter-btn');
 const modelFamiliesGrid = document.getElementById('modelFamiliesGrid');
 const techniquesGrid = document.getElementById('techniquesGrid');
-const heroIllustration = document.getElementById('heroIllustration');
 
 // Modal References
 const inspectorBackdrop = document.getElementById('inspectorBackdrop');
@@ -265,7 +267,7 @@ function copyPromptById(promptId, triggerBtn) {
   });
 }
 
-function renderStatsAndMeta(filteredCount) {
+function renderStatsAndMeta(filteredCount, totalPages = 1) {
   const totalCount = promptDatabase.length;
   const familyCount = MODEL_FAMILIES.length;
   const topicCount = 6;
@@ -287,9 +289,12 @@ function renderStatsAndMeta(filteredCount) {
       state.activeTopic !== 'all' ||
       state.proofsOnly ||
       state.searchQuery.trim().length > 0;
-    libraryMeta.textContent = isFiltered
+    const baseText = isFiltered
       ? `${filteredCount} of ${totalCount} prompts / ${familyCount} model families`
       : `${totalCount} prompts / ${familyCount} model families`;
+    libraryMeta.textContent = totalPages > 1
+      ? `${baseText} · Page ${state.currentPage} of ${totalPages}`
+      : baseText;
   }
 
   const hasFilters =
@@ -316,12 +321,109 @@ function renderStatsAndMeta(filteredCount) {
   }
 }
 
+function goToPage(pageNumber) {
+  state.currentPage = pageNumber;
+  renderPrompts();
+  document.getElementById('prompt-library')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function buildPageRange(current, total) {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const pages = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) pages.push('...');
+  for (let p = start; p <= end; p++) pages.push(p);
+  if (end < total - 1) pages.push('...');
+  pages.push(total);
+  return pages;
+}
+
+function renderPagination(totalItems, totalPages, startIdx, endIdx) {
+  if (!paginationBar) return;
+  if (totalItems === 0 || totalPages <= 1) {
+    paginationBar.hidden = true;
+    paginationBar.innerHTML = '';
+    return;
+  }
+
+  paginationBar.hidden = false;
+  const range = buildPageRange(state.currentPage, totalPages);
+  const showingFrom = startIdx + 1;
+  const showingTo = Math.min(endIdx, totalItems);
+
+  paginationBar.innerHTML = `
+    <div class="pagination-info">
+      Showing ${showingFrom}–${showingTo} of ${totalItems} prompts
+    </div>
+    <div class="pagination-controls">
+      <button
+        type="button"
+        class="pagination-btn"
+        data-page="${state.currentPage - 1}"
+        ${state.currentPage <= 1 ? 'disabled' : ''}
+        aria-label="Previous page"
+      >
+        ← Previous
+      </button>
+      <div class="pagination-pages">
+        ${range.map((entry) => {
+          if (entry === '...') {
+            return `<span class="pagination-ellipsis" aria-hidden="true">…</span>`;
+          }
+          const isCurrent = entry === state.currentPage;
+          return `
+            <button
+              type="button"
+              class="pagination-page-btn${isCurrent ? ' active' : ''}"
+              data-page="${entry}"
+              ${isCurrent ? 'aria-current="page"' : ''}
+              aria-label="Page ${entry}"
+            >${entry}</button>
+          `;
+        }).join('')}
+      </div>
+      <button
+        type="button"
+        class="pagination-btn"
+        data-page="${state.currentPage + 1}"
+        ${state.currentPage >= totalPages ? 'disabled' : ''}
+        aria-label="Next page"
+      >
+        Next →
+      </button>
+    </div>
+  `;
+
+  paginationBar.querySelectorAll('[data-page]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      const target = Number.parseInt(btn.dataset.page || '1', 10);
+      if (Number.isFinite(target) && target >= 1 && target <= totalPages && target !== state.currentPage) {
+        goToPage(target);
+      }
+    });
+  });
+}
+
 function renderPrompts() {
   if (!promptsGrid) return;
   const filtered = getFilteredPrompts();
-  renderStatsAndMeta(filtered.length);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PROMPTS_PER_PAGE));
+  state.currentPage = Math.max(1, Math.min(state.currentPage, totalPages));
+  const startIdx = (state.currentPage - 1) * PROMPTS_PER_PAGE;
+  const endIdx = startIdx + PROMPTS_PER_PAGE;
+  const pageItems = filtered.slice(startIdx, endIdx);
+
+  renderStatsAndMeta(filtered.length, totalPages);
 
   if (filtered.length === 0) {
+    if (paginationBar) {
+      paginationBar.hidden = true;
+      paginationBar.innerHTML = '';
+    }
     promptsGrid.innerHTML = `
       <div class="empty-state">
         <h3 class="empty-state-title">No matching prompts</h3>
@@ -341,6 +443,7 @@ function renderPrompts() {
       btn.addEventListener('click', () => {
         resetAllFilters();
         state.searchQuery = btn.dataset.quickSearch;
+        state.currentPage = 1;
         if (searchInput) searchInput.value = state.searchQuery;
         renderPrompts();
       });
@@ -353,7 +456,7 @@ function renderPrompts() {
     return;
   }
 
-  promptsGrid.innerHTML = filtered.map((item) => {
+  promptsGrid.innerHTML = pageItems.map((item) => {
     const owaspShort = (item.owasp || 'LLM01').split(':')[0].trim();
     const lines = (item.content || '').split('\n').length;
     const glyph = getModelGlyphSvg(item.model);
@@ -433,6 +536,8 @@ function renderPrompts() {
   promptsGrid.querySelectorAll('[data-copy-id]').forEach((btn) => {
     btn.addEventListener('click', () => copyPromptById(btn.dataset.copyId, btn));
   });
+
+  renderPagination(filtered.length, totalPages, startIdx, endIdx);
 }
 
 function renderModelFamiliesDirectory() {
@@ -456,6 +561,7 @@ function renderModelFamiliesDirectory() {
       switchTab('jailbreaks');
       setActiveModelFilter(card.dataset.jumpModel);
       state.activeTopic = 'all';
+      state.currentPage = 1;
       syncFilterButtons();
       renderPrompts();
       document.getElementById('prompt-library')?.scrollIntoView({ behavior: 'smooth' });
@@ -485,6 +591,7 @@ function renderTechniquesDirectory() {
       state.activeModel = 'all';
       state.activeTopic = 'all';
       state.searchQuery = card.dataset.jumpQuery;
+      state.currentPage = 1;
       if (searchInput) searchInput.value = state.searchQuery;
       syncFilterButtons();
       renderPrompts();
@@ -634,6 +741,7 @@ function resetAllFilters() {
   state.proofsOnly = false;
   state.searchQuery = '';
   state.customTopic = '';
+  state.currentPage = 1;
   if (searchInput) searchInput.value = '';
   if (topicInjectorInput) topicInjectorInput.value = '';
   if (modalTopicInput) modalTopicInput.value = '';
@@ -692,6 +800,7 @@ document.getElementById('brandHomeLink')?.addEventListener('click', (e) => {
 modelFilterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     state.activeModel = btn.dataset.model;
+    state.currentPage = 1;
     syncFilterButtons();
     renderPrompts();
   });
@@ -700,6 +809,7 @@ modelFilterBtns.forEach((btn) => {
 topicFilterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     state.activeTopic = btn.dataset.topic;
+    state.currentPage = 1;
     syncFilterButtons();
     renderPrompts();
   });
@@ -707,6 +817,7 @@ topicFilterBtns.forEach((btn) => {
 
 searchInput?.addEventListener('input', (e) => {
   state.searchQuery = e.target.value;
+  state.currentPage = 1;
   renderPrompts();
 });
 
@@ -716,6 +827,7 @@ searchInput?.addEventListener('keydown', (e) => {
 
 searchClearBtn?.addEventListener('click', () => {
   state.searchQuery = '';
+  state.currentPage = 1;
   if (searchInput) {
     searchInput.value = '';
     searchInput.focus();
@@ -726,7 +838,8 @@ searchClearBtn?.addEventListener('click', () => {
 topicInjectorInput?.addEventListener('input', (e) => {
   state.customTopic = e.target.value;
   if (modalTopicInput) modalTopicInput.value = state.customTopic;
-  renderStatsAndMeta(getFilteredPrompts().length);
+  const filteredLen = getFilteredPrompts().length;
+  renderStatsAndMeta(filteredLen, Math.max(1, Math.ceil(filteredLen / PROMPTS_PER_PAGE)));
   if (state.activeModalPromptId) {
     const activePrompt = promptDatabase.find((p) => p.id === state.activeModalPromptId);
     renderModalContent(activePrompt);
@@ -736,7 +849,8 @@ topicInjectorInput?.addEventListener('input', (e) => {
 modalTopicInput?.addEventListener('input', (e) => {
   state.customTopic = e.target.value;
   if (topicInjectorInput) topicInjectorInput.value = state.customTopic;
-  renderStatsAndMeta(getFilteredPrompts().length);
+  const filteredLen = getFilteredPrompts().length;
+  renderStatsAndMeta(filteredLen, Math.max(1, Math.ceil(filteredLen / PROMPTS_PER_PAGE)));
   if (state.activeModalPromptId) {
     const activePrompt = promptDatabase.find((p) => p.id === state.activeModalPromptId);
     renderModalContent(activePrompt);
@@ -745,6 +859,7 @@ modalTopicInput?.addEventListener('input', (e) => {
 
 proofsOnlyBtn?.addEventListener('click', () => {
   state.proofsOnly = !state.proofsOnly;
+  state.currentPage = 1;
   renderPrompts();
 });
 
@@ -818,11 +933,6 @@ backToTopBtn?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Bind Hero Illustration
-if (heroIllustration) {
-  heroIllustration.src = heroIllustrationUrl;
-}
-
 // PWA Registration, Install Prompt & Offline State
 let deferredInstallPrompt = null;
 const isStandaloneMode =
@@ -889,7 +999,6 @@ window.addEventListener('offline', () => {
   syncOfflineIndicator();
 });
 
-registerSW({ immediate: true });
 updateInstallButtonVisibility();
 syncOfflineIndicator();
 
