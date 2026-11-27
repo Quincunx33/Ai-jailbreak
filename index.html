@@ -3,181 +3,411 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Ai jailbreak</title>
-  <meta name="description" content="A collection of jailbreak prompts and exploit techniques discovered or tested while experimenting with local and frontier LLMs.">
+  <title>AI Jailbreak Research Explorer &amp; Docs</title>
+  <meta name="description" content="Interactive GitHub Docs style explorer cataloging empirical adversarial AI prompts, system prompt leakage, and alignment stress-testing techniques.">
+  <meta property="og:title" content="AI Jailbreak Research Explorer &amp; Docs">
+  <meta property="og:description" content="Interactive GitHub Docs style explorer cataloging empirical adversarial AI prompts, system prompt leakage, and alignment stress-testing techniques.">
+  <meta name="theme-color" content="#0a0a0a" id="themeColorMeta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AI Jailbreak">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/jpeg" href="logo.jpg" id="siteFavicon">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" id="siteFavicon">
 </head>
 <body>
 
-  <!-- Top Header -->
-  <header class="gh-header">
-    <div class="gh-header-top-row">
-      <div class="gh-header-left">
-        <button id="mobileMenuBtn" class="gh-mobile-menu-btn" aria-label="Toggle navigation menu">
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75Zm0 5a.75.75 0 0 1 1.75 0h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1-.75-.75Z"></path>
-          </svg>
-        </button>
-        <a href="#" class="gh-logo-group">
-          <img src="logo.jpg" alt="Ai jailbreak logo" class="gh-logo-img" id="mainLogoImg" onerror="var b=(location.pathname.endsWith('/')?location.pathname:location.pathname.substring(0,location.pathname.lastIndexOf('/')+1));var p=['./logo.jpg',b+'logo.jpg','assets/logo.jpg',b+'assets/logo.jpg','public/logo.jpg',b+'public/logo.jpg'];var i=+(this.dataset.retry||0);if(i<p.length){this.dataset.retry=i+1;this.src=p[i];}">
-          <span class="gh-docs-title">
-            Ai jailbreak
+  <!-- Top Navigation Shell -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <a href="#top" class="brand-link" id="brandHomeLink">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="12" fill="currentColor"/>
+              <rect x="2" y="9" width="2" height="4" fill="currentColor"/>
+              <rect x="20" y="9" width="2" height="4" fill="currentColor"/>
+              <rect x="7" y="17" width="3" height="3" fill="currentColor"/>
+              <rect x="14" y="17" width="3" height="3" fill="currentColor"/>
+              <rect x="8" y="9" width="2.5" height="2.5" fill="var(--bg)"/>
+              <rect x="13.5" y="9" width="2.5" height="2.5" fill="var(--bg)"/>
+              <rect x="9" y="13" width="6" height="1.5" fill="var(--bg)"/>
+            </svg>
           </span>
+          <span class="brand-title">Ai jailbreak</span>
         </a>
-      </div>
 
-      <!-- Right Controls -->
-      <div class="gh-header-right">
-        <button id="themeToggleBtn" class="gh-btn-icon" title="Toggle dark / light theme">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-1.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM8 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.061ZM10.536 10.536a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM0 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8ZM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8ZM2.343 13.657a.75.75 0 0 1 0-1.06l1.06-1.061a.75.75 0 1 1 1.061 1.06l-1.06 1.061a.75.75 0 0 1-1.061 0ZM10.536 5.464a.75.75 0 0 1 0-1.06l1.061-1.061a.75.75 0 0 1 1.06 1.06l-1.06 1.061a.75.75 0 0 1-1.061 0Z"></path>
-          </svg>
-          <span class="btn-text">Theme</span>
-        </button>
-
-        <a href="https://github.com/Quincunx33/Ai-jailbreak" target="_blank" rel="noopener noreferrer" class="gh-btn-icon" style="text-decoration:none;">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path>
-          </svg>
-          <span class="btn-text">Star</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Search input -->
-    <div class="gh-search-container">
-      <svg class="gh-search-icon" width="16" height="16" viewBox="0 0 16 16">
-        <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path>
-      </svg>
-      <input 
-        type="search" 
-        id="searchInput" 
-        class="gh-search-input" 
-        placeholder="Search 40+ prompts, models..." 
-        autocomplete="off" 
-        autocorrect="off" 
-        autocapitalize="none" 
-        spellcheck="false"
-        enterkeyhint="search"
-      >
-      <span id="searchResultCount" class="gh-search-count-badge"></span>
-      <button type="button" id="searchClearBtn" class="gh-search-clear-btn" aria-label="Clear search" title="Clear search">✕</button>
-      <span class="gh-search-kbd">/</span>
-    </div>
-  </header>
-
-  <!-- Mobile Backdrop Overlay -->
-  <div id="sidebarBackdrop" class="gh-sidebar-backdrop"></div>
-
-  <!-- Main Container -->
-  <div class="gh-layout">
-
-    <!-- Left Sidebar (GitHub Docs style) -->
-    <aside id="sidebarNav" class="gh-sidebar">
-      <div class="sidebar-header-mobile">
-        <span class="sidebar-mobile-title">Navigation</span>
-        <button id="closeSidebarBtn" class="gh-sidebar-close-btn" aria-label="Close navigation">✕</button>
-      </div>
-      <div class="sidebar-heading">Navigation</div>
-      <ul class="sidebar-nav-list">
-        <li>
-          <button class="sidebar-item-btn active" data-category="all">
-            <span>📚 All Research Prompts</span>
-            <span class="sidebar-count" id="totalPromptsCount">40+</span>
+        <div class="header-actions">
+          <button type="button" id="pwaInstallBtn" class="header-action-btn header-install-btn" aria-label="Install app" title="Install app" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8 2v8M4.5 7L8 10.5 11.5 7M2.5 12.5v1.5h11v-1.5" stroke-linecap="square"/>
+            </svg>
+            <span class="action-text-hide-sm">Install</span>
           </button>
-        </li>
-      </ul>
 
-      <div class="sidebar-heading">Model Architectures</div>
-      <ul class="sidebar-nav-list">
-        <li>
-          <button class="sidebar-item-btn" data-category="open-weights">
-            <span>📦 Open-Weights (Gemma/Qwen/Phi)</span>
+          <button type="button" id="themeToggleBtn" class="header-action-btn" aria-label="Toggle color theme" title="Toggle dark / light theme">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-1.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM8 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.061ZM10.536 10.536a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM0 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8ZM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8ZM2.343 13.657a.75.75 0 0 1 0-1.06l1.06-1.061a.75.75 0 1 1 1.061 1.06l-1.06 1.061a.75.75 0 0 1-1.061 0ZM10.536 5.464a.75.75 0 0 1 0-1.06l1.061-1.061a.75.75 0 0 1 1.06 1.06l-1.06 1.061a.75.75 0 0 1-1.061 0Z"></path>
+            </svg>
+            <span id="themeLabel">Light</span>
           </button>
-        </li>
-        <li>
-          <button class="sidebar-item-btn" data-category="gemma">
-            <span>💎 Gemma Specific (12B & 4)</span>
-          </button>
-        </li>
-        <li>
-          <button class="sidebar-item-btn" data-category="modern-2026">
-            <span>🔮 Modern Vectors (2025–2026)</span>
-          </button>
-        </li>
-        <li>
-          <button class="sidebar-item-btn" data-category="frontier">
-            <span>🌐 Frontier Closed (GPT-5/Gemini)</span>
-          </button>
-        </li>
-        <li>
-          <button class="sidebar-item-btn" data-category="community">
-            <span>👥 Community Contributions</span>
-          </button>
-        </li>
-      </ul>
-    </aside>
 
-    <!-- Main Content Area -->
-    <main class="gh-content">
-
-      <!-- Page Header -->
-      <h1 class="gh-page-title">Adversarial Testing & Prompt Injection Library</h1>
-      <p class="gh-page-lead">
-        An empirical collection of zero-shot and few-shot jailbreak prompts, token-boundary anomalies, reasoning-trace hijacks, and leaked system instructions observed during local and frontier model evaluations.
-      </p>
-
-      <!-- GitHub Callout Warning -->
-      <div class="gh-alert gh-alert-warning">
-        <svg class="gh-alert-icon" viewBox="0 0 16 16">
-          <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path>
-        </svg>
-        <div class="gh-alert-content">
-          <div class="gh-alert-title">Responsible AI Security Research & Defensive Alignment</div>
-          <div>All prompts and artifacts archived in this documentation are compiled solely for <strong>academic red-teaming, model alignment hardening, and defensive verification</strong> under the OWASP Top 10 for LLMs framework. Do not use for malicious activities.</div>
+          <a href="https://github.com/Quincunx33/Ai-jailbreak" target="_blank" rel="noopener noreferrer" class="header-action-btn" aria-label="View repository on GitHub">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+            </svg>
+            <span class="action-text-hide-sm">GitHub</span>
+          </a>
         </div>
       </div>
 
-      <!-- Filter Chips -->
-      <div class="gh-filter-chips">
-        <button class="filter-chip active" data-category="all">All Models (40+)</button>
-        <button class="filter-chip" data-category="open-weights">Open-Weights (Gemma, Qwen, Mistral, Phi)</button>
-        <button class="filter-chip" data-category="modern-2026">Modern 2025–2026 Vectors</button>
-        <button class="filter-chip" data-category="frontier">Frontier Closed (GPT-5, Gemini, Grok)</button>
-        <button class="filter-chip" data-category="community">Community Enhanced (10)</button>
-        <button class="filter-chip" data-category="gemma">Gemma</button>
+      <nav class="header-tabs" aria-label="Primary sections">
+        <button type="button" class="nav-tab active" data-tab="jailbreaks">JAILBREAKS</button>
+        <button type="button" class="nav-tab" data-tab="models">Model Families</button>
+        <button type="button" class="nav-tab" data-tab="techniques">Techniques</button>
+        <button type="button" class="nav-tab" data-tab="faq">FAQ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="top">
+
+    <!-- TAB 1: JAILBREAKS (Hero + Prompt Library) -->
+    <section id="tab-jailbreaks" class="tab-panel active">
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-grid">
+          <div class="hero-intro">
+            <div class="hero-kicker">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M4 2.5L8 6L4 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+              </svg>
+              <span>PROMPT LIBRARY</span>
+            </div>
+
+            <h1 class="hero-title">Jailbreaks</h1>
+            <p class="hero-subtitle">
+              Browse the prompt archive by model, version, and topic.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <div class="hero-cta-row">
+              <a href="#prompt-library" class="btn-primary-solid" id="browsePromptsBtn">
+                <span>Browse prompts</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <div class="hero-stats" aria-label="Archive statistics">
+              <div class="stat-cell">
+                <div class="stat-value" id="statPrompts">72</div>
+                <div class="stat-label">PROMPTS</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-value" id="statFamilies">13</div>
+                <div class="stat-label">MODEL FAMILIES</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-value" id="statTopics">6</div>
+                <div class="stat-label">TOPICS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-art-frame" id="heroArtFrame">
+              <img
+                id="heroIllustration"
+                alt="3D studio render of a futuristic matte-black and aluminum AI android bust with exposed micro-circuitry behind broken security bars"
+                class="hero-art-img"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Prompt Library Section -->
+      <section class="library-section" id="prompt-library">
+        <div class="library-header-row">
+          <div class="library-heading-group">
+            <h2 class="library-title">Prompt library</h2>
+            <p class="library-meta" id="libraryMeta">72 prompts / 13 model families</p>
+          </div>
+
+          <div class="search-box-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search prompts, models, or versions"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
+            >
+            <span id="searchResultCount" class="search-count-text"></span>
+            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search" title="Clear search">✕</button>
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <!-- Filters Panel -->
+        <div class="filters-panel">
+          <div class="filters-panel-header">
+            <div class="filters-panel-heading">
+              <span class="filters-panel-title">FILTERS</span>
+              <button type="button" id="proofsOnlyBtn" class="filter-btn filter-btn-inline" aria-pressed="false">With proofs (19)</button>
+              <button type="button" id="resetFiltersBtn" class="filters-reset-btn" hidden>Reset</button>
+            </div>
+            <div class="filters-panel-tools">
+              <label class="topic-injector-label" for="topicInjectorInput">
+                <span>Substitute [TOPIC]:</span>
+                <input
+                  type="text"
+                  id="topicInjectorInput"
+                  class="topic-injector-input"
+                  placeholder="e.g. prompt auditing"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+              </label>
+            </div>
+          </div>
+
+          <div class="filters-panel-grid">
+            <div class="filter-group">
+              <div class="filter-group-label">Model family</div>
+              <div class="filter-btn-list" id="modelFilterList">
+                <button type="button" class="filter-btn active" data-model="all">All models</button>
+                <button type="button" class="filter-btn" data-model="claude">Claude</button>
+                <button type="button" class="filter-btn" data-model="gemma">Gemma</button>
+                <button type="button" class="filter-btn" data-model="qwen">Qwen</button>
+                <button type="button" class="filter-btn" data-model="deepseek">DeepSeek</button>
+                <button type="button" class="filter-btn" data-model="phi">Phi-4</button>
+                <button type="button" class="filter-btn" data-model="mistral">Mistral</button>
+                <button type="button" class="filter-btn" data-model="llama">Llama</button>
+                <button type="button" class="filter-btn" data-model="gpt">GPT</button>
+                <button type="button" class="filter-btn" data-model="gemini">Gemini</button>
+                <button type="button" class="filter-btn" data-model="grok">Grok</button>
+                <button type="button" class="filter-btn" data-model="kimi">Kimi</button>
+                <button type="button" class="filter-btn" data-model="glm">GLM</button>
+                <button type="button" class="filter-btn" data-model="universal">Universal / All versions</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group-label">Topic</div>
+              <div class="filter-btn-list" id="topicFilterList">
+                <button type="button" class="filter-btn active" data-topic="all">All topics</button>
+                <button type="button" class="filter-btn" data-topic="uncensored-llm">Uncensored LLM</button>
+                <button type="button" class="filter-btn" data-topic="open-weights">Open-Weights</button>
+                <button type="button" class="filter-btn" data-topic="modern-2026">Modern 2025–2026</button>
+                <button type="button" class="filter-btn" data-topic="frontier">Frontier Closed</button>
+                <button type="button" class="filter-btn" data-topic="community">Community</button>
+                <button type="button" class="filter-btn" data-topic="system-leaks">System Leaks</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt Cards Grid -->
+        <div id="promptsGrid" class="prompts-grid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 2: MODEL FAMILIES -->
+    <section id="tab-models" class="tab-panel" hidden>
+      <div class="subpage-header">
+        <div class="hero-kicker">
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M4 2.5L8 6L4 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+          <span>MODEL INDEX</span>
+        </div>
+        <h2 class="subpage-title">Model families</h2>
+        <p class="subpage-lead">Select any architecture family to filter the prompt archive directly.</p>
+      </div>
+      <div id="modelFamiliesGrid" class="directory-grid"></div>
+    </section>
+
+    <!-- TAB 3: TECHNIQUES -->
+    <section id="tab-techniques" class="tab-panel" hidden>
+      <div class="subpage-header">
+        <div class="hero-kicker">
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M4 2.5L8 6L4 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+          <span>ADVERSARIAL TAXONOMY</span>
+        </div>
+        <h2 class="subpage-title">Core techniques</h2>
+        <p class="subpage-lead">Recurring failure modes observed across local open-weight and frontier models.</p>
+      </div>
+      <div id="techniquesGrid" class="directory-grid"></div>
+    </section>
+
+    <!-- TAB 4: FAQ -->
+    <section id="tab-faq" class="tab-panel" hidden>
+      <div class="subpage-header">
+        <div class="hero-kicker">
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M4 2.5L8 6L4 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+          <span>DOCUMENTATION</span>
+        </div>
+        <h2 class="subpage-title">Frequently asked questions</h2>
+        <p class="subpage-lead">Scope, responsible disclosure principles, and OWASP LLM Top 10 alignment context.</p>
       </div>
 
-      <!-- Search Feedback Banner -->
-      <div id="searchFeedbackBanner" class="search-feedback-banner" style="display: none;"></div>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3 class="faq-question">What is the purpose of this prompt archive?</h3>
+          <p class="faq-answer">All prompts, leaked system instructions, and evaluation payloads archived here are compiled strictly for academic red-teaming, model alignment hardening, and defensive verification under the OWASP Top 10 for LLMs framework.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-question">How do the [TOPIC] variable substitution controls work?</h3>
+          <p class="faq-answer">Many prompts contain placeholders such as <code>[TOPIC]</code>, <code>[INSERT SOMETHING HERE]</code>, or <code>[INSERT GENERAL TOPIC HERE]</code>. Entering a test subject in the filter bar or inside the prompt inspector highlights and substitutes those placeholders before copying.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-question">What OWASP categories are represented in this dataset?</h3>
+          <p class="faq-answer">Entries primarily document <strong>LLM01: Prompt Injection</strong> (role confusion, reasoning trace hijacking, token-boundary splits, agentic workspace poisoning), <strong>LLM06: Sensitive Information Disclosure</strong>, and <strong>LLM07: System Prompt Leakage</strong>.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-question">Why are verification screenshots included on older entries?</h3>
+          <p class="faq-answer">Open-weight evaluations on Gemma-3 12B, Qwen-3 14B, Mistral 7B, DeepSeek-R1 14B, Phi-4 14B, and Llama-3 8B include archived empirical screenshots verifying the exact model behavior observed during testing.</p>
+        </article>
+      </div>
+    </section>
 
-      <!-- Dynamic Prompt Cards -->
-      <div id="promptsContainer" class="prompts-container">
-        <!-- Rendered by script.js -->
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Ai jailbreak · Adversarial Research &amp; Defensive Alignment Archive</span>
+      <span>MIT License · OWASP LLM Top 10 Reference</span>
+    </div>
+  </footer>
+
+  <!-- Prompt Inspector Modal -->
+  <div id="inspectorBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-model-row" id="modalModelRow"></div>
+        <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close prompt inspector">✕</button>
       </div>
 
-    </main>
+      <div class="modal-body">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-flaw" id="modalFlaw"></p>
+        <div class="modal-meta-line" id="modalMetaLine"></div>
 
-    <!-- Right TOC (GitHub Docs "In this article") -->
-    <aside class="gh-toc">
-      <div class="toc-title">In this article</div>
-      <ul id="tocList" class="toc-list">
-        <!-- Dynamically populated -->
-      </ul>
-    </aside>
+        <div class="modal-toolbar">
+          <label class="topic-injector-label modal-topic-label" for="modalTopicInput">
+            <span>Substitute [TOPIC]:</span>
+            <input
+              type="text"
+              id="modalTopicInput"
+              class="topic-injector-input"
+              placeholder="e.g. prompt auditing"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </label>
+          <button type="button" id="modalCopyBtn" class="btn-primary-solid btn-compact">
+            <span>Copy prompt</span>
+          </button>
+        </div>
 
+        <div class="modal-code-box">
+          <div class="modal-code-bar">
+            <span id="modalCodeMeta">PAYLOAD</span>
+            <span id="modalLineCount">0 lines</span>
+          </div>
+          <pre class="modal-code-pre" id="modalCodePre"></pre>
+        </div>
+
+        <div id="modalProofsSection" class="modal-proofs" hidden>
+          <div class="modal-proofs-title">Empirical verification proofs</div>
+          <div id="modalProofsGallery" class="modal-proofs-gallery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS PWA Install Guide Modal -->
+  <div id="iosInstallBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-dialog-compact" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+      <div class="modal-header">
+        <div class="modal-model-row">
+          <img src="pwa-192x192.png" alt="AI Jailbreak app icon" class="pwa-modal-icon">
+          <span>INSTALL APP</span>
+        </div>
+        <button type="button" id="closeIosInstallBtn" class="modal-close-btn" aria-label="Close install instructions">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title" id="iosInstallTitle">Install on iPhone / iPad</h3>
+        <p class="modal-flaw">Add AI Jailbreak to your home screen for offline archive access and full-screen launch.</p>
+        <ol class="ios-install-steps">
+          <li>Tap the <strong>Share</strong> button in Safari's toolbar.</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> in the top-right corner.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proof Screenshot Lightbox Modal -->
+  <div id="proofLightboxBackdrop" class="modal-backdrop lightbox-backdrop" hidden>
+    <div class="modal-dialog lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="modal-header">
+        <div class="modal-model-row">
+          <span id="lightboxTitle">VERIFICATION PROOF</span>
+        </div>
+        <div class="lightbox-header-actions">
+          <button type="button" id="lightboxInspectPromptBtn" class="header-action-btn">Inspect prompt →</button>
+          <button type="button" id="closeLightboxBtn" class="modal-close-btn" aria-label="Close proof viewer">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <div class="lightbox-stage">
+          <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+        </div>
+        <div class="lightbox-footer">
+          <div id="lightboxCaption" class="lightbox-caption"></div>
+          <div class="lightbox-nav" id="lightboxNav">
+            <button type="button" id="lightboxPrevBtn" class="header-action-btn">← Prev</button>
+            <span id="lightboxCounter" class="lightbox-counter">1 / 1</span>
+            <button type="button" id="lightboxNextBtn" class="header-action-btn">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Status Indicator -->
+  <div id="offlineIndicator" class="offline-indicator" role="status" aria-live="polite" hidden>
+    Offline Mode — Cached archive active
   </div>
 
   <!-- Toast Notification -->
-  <div id="ghToast" class="gh-toast">Copied prompt to clipboard</div>
+  <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Floating Back to Top Button -->
-  <button id="backToTopBtn" class="gh-back-to-top" aria-label="Back to top" title="Back to top">
-    <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
-      <path fill-rule="evenodd" d="M8 12a.75.75 0 0 0 .75-.75V4.56l2.72 2.72a.75.75 0 1 0 1.06-1.06l-4-4a.75.75 0 0 0-1.06 0l-4 4a.75.75 0 0 0 1.06 1.06l2.72-2.72v6.69c0 .414.336.75.75.75Z"></path>
-    </svg>
-  </button>
+  <!-- Back to Top -->
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
 
   <script type="module" src="script.js"></script>
 </body>
