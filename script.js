@@ -1003,6 +1003,7 @@ updateInstallButtonVisibility();
 syncOfflineIndicator();
 
 // Initialize App
+document.getElementById('crawlerPromptArchive')?.remove();
 initTheme();
 renderModelFamiliesDirectory();
 renderTechniquesDirectory();
