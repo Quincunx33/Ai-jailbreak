@@ -1,9 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ai-jailbreak.pages.dev/</loc>
     <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ai-jailbreak.pages.dev/og-image.png</image:loc>
+      <image:title>AI Jailbreak Research Explorer &amp; Docs Banner</image:title>
+      <image:caption>Interactive archive cataloging empirical adversarial AI prompts, system prompt leakage, and alignment stress-testing techniques.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ai-jailbreak.pages.dev/apple-touch-icon.png</image:loc>
+      <image:title>AI Jailbreak Cyber Shield Logo</image:title>
+      <image:caption>Official research icon and badge for AI Jailbreak Research Explorer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ai-jailbreak.pages.dev/pwa-512x512.png</image:loc>
+      <image:title>AI Jailbreak PWA High Resolution Icon</image:title>
+      <image:caption>High-resolution application icon for offline PWA installation.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ai-jailbreak.pages.dev/?tab=jailbreaks</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ai-jailbreak.pages.dev/?tab=models</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ai-jailbreak.pages.dev/?tab=techniques</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ai-jailbreak.pages.dev/?tab=faq</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

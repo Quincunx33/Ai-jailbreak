@@ -538,6 +538,7 @@ function renderPrompts() {
   });
 
   renderPagination(filtered.length, totalPages, startIdx, endIdx);
+  syncUrlState();
 }
 
 function renderModelFamiliesDirectory() {
@@ -658,6 +659,7 @@ function openPromptModal(promptId) {
   inspectorBackdrop.hidden = false;
   document.body.style.overflow = 'hidden';
   closeModalBtn?.focus();
+  syncUrlState();
 }
 
 function closePromptModal() {
@@ -667,6 +669,7 @@ function closePromptModal() {
   if (!state.lightboxPromptId) {
     document.body.style.overflow = '';
   }
+  syncUrlState();
 }
 
 // Proof Lightbox Controls
@@ -733,6 +736,80 @@ function syncFilterButtons() {
   topicFilterBtns.forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.topic === state.activeTopic);
   });
+  if (proofsOnlyBtn) {
+    proofsOnlyBtn.classList.toggle('active', state.proofsOnly);
+  }
+}
+
+// URL Deep-Linking & History State Sync for SEO
+function syncUrlState() {
+  try {
+    const url = new URL(window.location.href);
+    if (state.activeTab && state.activeTab !== 'jailbreaks') {
+      url.searchParams.set('tab', state.activeTab);
+    } else {
+      url.searchParams.delete('tab');
+    }
+    if (state.searchQuery && state.searchQuery.trim()) {
+      url.searchParams.set('q', state.searchQuery.trim());
+    } else {
+      url.searchParams.delete('q');
+    }
+    if (state.activeModel && state.activeModel !== 'all') {
+      url.searchParams.set('model', state.activeModel);
+    } else {
+      url.searchParams.delete('model');
+    }
+    if (state.activeTopic && state.activeTopic !== 'all') {
+      url.searchParams.set('topic', state.activeTopic);
+    } else {
+      url.searchParams.delete('topic');
+    }
+    if (state.activeModalPromptId) {
+      url.searchParams.set('prompt', state.activeModalPromptId);
+    } else {
+      url.searchParams.delete('prompt');
+    }
+    const cleanRelativeUrl = url.pathname + (url.search || '') + (url.hash || '');
+    window.history.replaceState({}, '', cleanRelativeUrl);
+  } catch (_) {
+    // Non-fatal if history API is restricted in strict environments
+  }
+}
+
+function readUrlParams() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    const model = params.get('model');
+    const topic = params.get('topic');
+    const tab = params.get('tab');
+    const promptParam = params.get('prompt') || window.location.hash?.replace(/^#/, '');
+
+    if (q) {
+      state.searchQuery = q.trim();
+      if (searchInput) searchInput.value = state.searchQuery;
+      if (searchClearBtn) searchClearBtn.hidden = false;
+      if (searchBoxWrap) searchBoxWrap.classList.add('has-query');
+    }
+    if (model) {
+      state.activeModel = model.toLowerCase();
+    }
+    if (topic) {
+      state.activeTopic = topic.toLowerCase();
+    }
+    if (tab && ['jailbreaks', 'models', 'techniques', 'faq'].includes(tab.toLowerCase())) {
+      switchTab(tab.toLowerCase());
+    }
+    syncFilterButtons();
+    if (promptParam) {
+      const cleanId = promptParam.replace('static-', '');
+      const found = promptDatabase.find((p) => p.id === cleanId || p.id === promptParam);
+      if (found) {
+        setTimeout(() => openPromptModal(found.id), 120);
+      }
+    }
+  } catch (_) {}
 }
 
 function resetAllFilters() {
@@ -747,6 +824,7 @@ function resetAllFilters() {
   if (modalTopicInput) modalTopicInput.value = '';
   syncFilterButtons();
   renderPrompts();
+  syncUrlState();
 }
 
 function switchTab(tabKey) {
@@ -759,6 +837,7 @@ function switchTab(tabKey) {
     panel.hidden = !isMatch;
     panel.classList.toggle('active', isMatch);
   });
+  syncUrlState();
 }
 
 // Theme Management (Default: Dark)
@@ -1007,4 +1086,5 @@ document.getElementById('crawlerPromptArchive')?.remove();
 initTheme();
 renderModelFamiliesDirectory();
 renderTechniquesDirectory();
+readUrlParams();
 renderPrompts();

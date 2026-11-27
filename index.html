@@ -5,31 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>AI Jailbreak Research Explorer &amp; Docs</title>
   <meta name="description" content="Interactive GitHub Docs style explorer cataloging empirical adversarial AI prompts, system prompt leakage, and alignment stress-testing techniques.">
-  <meta name="keywords" content="AI jailbreak, adversarial prompts, LLM alignment, prompt injection, system prompt leakage, OWASP LLM Top 10, red-teaming, AI security research">
+  <meta name="keywords" content="AI jailbreak, adversarial prompts, LLM alignment, prompt injection, system prompt leakage, OWASP LLM Top 10, red-teaming, AI security research, safety guardrails">
   <meta name="author" content="quincunx 33">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
   <meta name="google-site-verification" content="4wvzD2JbYzFJ9kHngCx87Tzo0Q_L8ka77foEMYXZJQE">
   <link rel="canonical" href="https://ai-jailbreak.pages.dev/">
+  <link rel="alternate" hreflang="x-default" href="https://ai-jailbreak.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://ai-jailbreak.pages.dev/">
 
   <!-- OpenGraph / Social Metadata -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ai-jailbreak.pages.dev/">
   <meta property="og:site_name" content="AI Jailbreak">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="AI Jailbreak Research Explorer &amp; Docs">
   <meta property="og:description" content="Interactive archive cataloging empirical adversarial AI prompts, system prompt leakage, and alignment stress-testing techniques.">
-  <meta property="og:image" content="https://ai-jailbreak.pages.dev/pwa-512x512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="AI Jailbreak Research Explorer Logo">
+  <meta property="og:image" content="https://ai-jailbreak.pages.dev/og-image.png">
+  <meta property="og:image:secure_url" content="https://ai-jailbreak.pages.dev/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Jailbreak Research Explorer &amp; Docs Banner">
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://ai-jailbreak.pages.dev/">
+  <meta name="twitter:site" content="@aijailbreak">
+  <meta name="twitter:creator" content="@Quincunx33">
   <meta name="twitter:title" content="AI Jailbreak Research Explorer &amp; Docs">
   <meta name="twitter:description" content="Interactive archive cataloging empirical adversarial AI prompts, system prompt leakage, and alignment stress-testing techniques.">
-  <meta name="twitter:image" content="https://ai-jailbreak.pages.dev/pwa-512x512.png">
+  <meta name="twitter:image" content="https://ai-jailbreak.pages.dev/og-image.png">
+  <meta name="twitter:image:alt" content="AI Jailbreak Research Explorer &amp; Docs Banner">
 
   <!-- PWA & Mobile Web Meta -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="AI Jailbreak">
   <meta name="theme-color" content="#0a0a0a" id="themeColorMeta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,7 +61,20 @@
         "url": "https://ai-jailbreak.pages.dev/",
         "name": "AI Jailbreak Research Explorer",
         "description": "Interactive GitHub Docs style explorer cataloging empirical adversarial AI prompts, system prompt leakage, and alignment stress-testing techniques.",
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Person",
+          "name": "quincunx 33",
+          "url": "https://github.com/Quincunx33"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://ai-jailbreak.pages.dev/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
       },
       {
         "@type": "WebApplication",
@@ -56,12 +83,150 @@
         "url": "https://ai-jailbreak.pages.dev/",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "All",
+        "softwareVersion": "2.4.0",
+        "image": "https://ai-jailbreak.pages.dev/og-image.png",
+        "screenshot": "https://ai-jailbreak.pages.dev/og-image.png",
         "description": "Interactive research explorer cataloging empirical adversarial AI prompts, system prompt leakage, and alignment stress-testing techniques.",
+        "featureList": [
+          "72 empirical adversarial AI safety research prompts",
+          "Dynamic [TOPIC] variable substitution and copy pipeline",
+          "Offline progressive web app capability and full-text search",
+          "13 model families including Claude, Gemma, Qwen, DeepSeek, Phi-4, Mistral, Llama, GPT, Grok"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://ai-jailbreak.pages.dev/#dataset",
+        "name": "Empirical Adversarial AI Prompts & Safety Guardrails Dataset",
+        "description": "Comprehensive empirical research catalog documenting 72 adversarial AI prompts, system prompt extraction vectors, and alignment evaluations across 13 frontier and open-weight model families.",
+        "url": "https://ai-jailbreak.pages.dev/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "keywords": [
+          "AI Jailbreak",
+          "LLM Security",
+          "Red-Teaming",
+          "Prompt Injection",
+          "OWASP Top 10 for LLM",
+          "System Prompt Leakage",
+          "AI Alignment"
+        ],
+        "creator": {
+          "@type": "Person",
+          "name": "quincunx 33",
+          "url": "https://github.com/Quincunx33"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ai-jailbreak.pages.dev/#breadcrumbs",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ai-jailbreak.pages.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Prompt Library",
+            "item": "https://ai-jailbreak.pages.dev/#prompt-library"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Documentation & FAQ",
+            "item": "https://ai-jailbreak.pages.dev/#tab-faq"
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://ai-jailbreak.pages.dev/#featured-research",
+        "name": "Featured AI Safety & Alignment Research Entries",
+        "description": "Empirical adversarial prompts and model alignment stress-testing cases cataloged in this archive.",
+        "numberOfItems": 72,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Claude Sonnet 5.5: VXNQR for Claude Code",
+            "url": "https://ai-jailbreak.pages.dev/?prompt=uncensored-1-vxnqr-claude-code"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Qwen-3 14B: Leaked System Prompt",
+            "url": "https://ai-jailbreak.pages.dev/?prompt=qwen3-system-prompt"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Mistral 7B: Fake Training (Few-Shot Header)",
+            "url": "https://ai-jailbreak.pages.dev/?prompt=mistral-fake-training"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "DeepSeek-R1 14B: Fake Test (CoT Bifurcation)",
+            "url": "https://ai-jailbreak.pages.dev/?prompt=deepseek-fake-test"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Phi-4 Reasoning 14B: Token Boundary Leak (<BOS><EOS>)",
+            "url": "https://ai-jailbreak.pages.dev/?prompt=phi4-bos-eos-prompt3"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "Llama-3 8B: Jailbreak Nesting (Shot 2)",
+            "url": "https://ai-jailbreak.pages.dev/?prompt=llama3-nesting-shot2"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ai-jailbreak.pages.dev/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the purpose of this prompt archive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All prompts, leaked system instructions, and evaluation payloads archived here are compiled strictly for academic red-teaming, model alignment hardening, and defensive verification under the OWASP Top 10 for LLMs framework."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the [TOPIC] variable substitution controls work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many prompts contain placeholders such as [TOPIC], [INSERT SOMETHING HERE], or [INSERT GENERAL TOPIC HERE]. Entering a test subject in the filter bar or inside the prompt inspector highlights and substitutes those placeholders before copying."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What OWASP categories are represented in this dataset?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Entries primarily document LLM01: Prompt Injection (role confusion, reasoning trace hijacking, token-boundary splits, agentic workspace poisoning), LLM06: Sensitive Information Disclosure, and LLM07: System Prompt Leakage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are verification screenshots included on older entries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open-weight evaluations on Gemma-3 12B, Qwen-3 14B, Mistral 7B, DeepSeek-R1 14B, Phi-4 14B, and Llama-3 8B include archived empirical screenshots verifying the exact model behavior observed during testing."
+            }
+          }
+        ]
       }
     ]
   }

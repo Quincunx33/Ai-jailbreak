@@ -10,11 +10,13 @@ function staticRootAssetsPlugin() {
       const rootFiles = [
         'favicon.png',
         'apple-touch-icon.png',
+        'og-image.png',
         'pwa-192x192.png',
         'pwa-512x512.png',
         'pwa-maskable-512x512.png',
         'robots.txt',
-        'sitemap.xml'
+        'sitemap.xml',
+        'manifest.webmanifest'
       ];
       for (const file of rootFiles) {
         if (fs.existsSync(file)) {
